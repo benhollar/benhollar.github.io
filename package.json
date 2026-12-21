@@ -11,12 +11,20 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/mdx": "^8.2.0",
+    "@astrojs/react": "^7.1.10",
     "@astrojs/rss": "^4.0.20",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.6.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "astro": "^7.5.2",
     "mdast-util-to-string": "^4.0.0",
     "node-html-parser": "^7.0.1",
     "photoswipe": "^5.4.4",
     "photoswipe-dynamic-caption-plugin": "^1.2.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "reading-time": "^1.5.0",
     "satteri": "^0.10.5"
   }

@@ -6,10 +6,12 @@ import mdx from '@astrojs/mdx';
 
 import { mdastReadingTimePlugin } from './src/plugins/mdast-reading-time';
 
+import react from "@astrojs/react";
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://benhollar.com",
-  integrations: [mdx()],
+  integrations: [mdx(), react()],
   markdown: {
     shikiConfig: {
       theme: "slack-ochin"

@@ -10,7 +10,7 @@ excerpt: A review of the game that inspired me to earn all of its achievements, 
 
 import ReviewHeader from "../../components/review-header.astro"
 import Notice from "../../components/notice.astro"
-import Tooltip from "../../components/tooltip.astro"
+import MuiTooltip from "../../components/react/MuiTooltip"
 
 In gaming parlance, to "platinum" a game means to earn all of its achievements. It comes from the PlayStation systems,
 where achievements are represented using trophies which vary in quality, with the platinum trophy only able to be earned
@@ -99,7 +99,7 @@ Bhaal. But as my attention shifted to the achievements themselves, realizing how
 challenge- and novelty-based achievements that enticed me. 
 
 One of my outright favorite achievements in the game was
-<Tooltip message="Multi-class into every class in one playthrough without asking Withers to change your character.">**Jack-of-All-Trades.**</Tooltip>
+<MuiTooltip client:load message="Multi-class into every class in one playthrough without asking Withers to change your character.">*Jack-of-All-Trades.*</MuiTooltip>
 When I started my 3rd playthrough, I thought I was crazy to combine the Honor Mode ruleset with this achievement. Surely
 a character who takes only 1 level of each class would be far too weak to hold up to the demands of combat! Instead, I
 found that it actually turned the early game into a bit of a puzzle, finding clever ways to make use of 2 main stats
@@ -108,22 +108,25 @@ druid). The build naturally progressed from there, though the illithid "displace
 form were probably the two biggest power spikes later on.
 
 Another fun challenge-based achievement is
-<Tooltip message="Kill the adamantine golem without using the Forge Hammer.">**A Grym Fate.**</Tooltip>
+<MuiTooltip client:load message="Kill the adamantine golem without using the Forge Hammer.">*A Grym Fate.*</MuiTooltip>
 There's a [well-known way to cheese the achievement](https://www.youtube.com/watch?v=UET0KFCrkXk), but I opted
 _not_ to use that strategy. Instead, I armed my (slightly over-leveled) barbarian friend, Karlach, with a war hammer and
 went to town, using the remainder of my party to kite the golem and keep Karlach alive.
 
 Only two achievements were so difficult to reach that they frustrated me, and made me question why I'd set the goal of
 getting them all: 
-<Tooltip message="In the Wyrmway, wait until the dragon is mid-flight, then knock it out of the sky- KAPOW.">**Crash Landing**</Tooltip>,
+<MuiTooltip client:load message="In the Wyrmway, wait until the dragon is mid-flight, then knock it out of the sky- KAPOW.">*Crash Landing*</MuiTooltip>,
 and
-<Tooltip message="Kill Orin while her cultists are performing their ritual chant.">**First Blood**</Tooltip>.
-In retrospect, I'm not sure why I found **First Blood** so difficult, but it nearly had me lose my Honor Mode run -- the
-combat went sideways, and I only escaped for a re-try by using all of my spell slots to misty-step away and leave the
-encounter room. **Crash Landing**, however, is a nightmare. It's one of the buggiest fights in the game to begin with,
-and decidedly lethal should something unexpected happen. Add on top the Honor Mode ruleset and the sheer difficulty of
-the achievement (doing damage to the dragon mid-flight is made extremely difficult due to a protective aura it gains),
-and for a few hours, I remembered why "platting" games is a fool's errand.
+<MuiTooltip client:load message="Kill Orin while her cultists are performing their ritual chant.">*First Blood*</MuiTooltip>.
+In retrospect, I'm not sure why I found
+<MuiTooltip client:load message="Kill Orin while her cultists are performing their ritual chant.">*First Blood*</MuiTooltip>
+so difficult, but it nearly had me lose my Honor Mode run -- the combat went sideways, and I only escaped for a re-try
+by using all of my spell slots to misty-step away and leave the encounter room.
+<MuiTooltip client:load message="In the Wyrmway, wait until the dragon is mid-flight, then knock it out of the sky- KAPOW.">*Crash Landing*</MuiTooltip>,
+however, is a nightmare. It's one of the buggiest fights in the game to begin with, and decidedly lethal should
+something unexpected happen. Add on top the Honor Mode ruleset and the sheer difficulty of the achievement (doing damage
+to the dragon mid-flight is made extremely difficult due to a protective aura it gains), and for a few hours, I
+remembered why "platting" games is a fool's errand.
 
 But in the end, I prevailed, and I learned something about myself in the process. **I like experiencing games in the way
 its creators intend.** When I can sense the game pushing me in a specific direction -- when I can see the design behind
