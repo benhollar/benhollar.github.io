@@ -1,0 +1,13 @@
+---
+interface Props {
+    skeet: { post: { uri: string, cid: string }};
+}
+let { skeet } = Astro.props;
+---
+
+<blockquote 
+    class="bluesky-embed" 
+    data-bluesky-uri={skeet.post.uri}
+    data-bluesky-cid={skeet.post.cid}>
+</blockquote>
+<script async src="https://embed.bsky.app/static/embed.js" charset="utf-8"></script>

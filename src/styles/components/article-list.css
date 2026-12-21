@@ -1,7 +1,23 @@
 .post-list {
+    --list-gap: var(--size-400);
+
     list-style-type: none;
 
     .post-list-item {
-        margin-bottom: var(--size-400);
+        margin-bottom: var(--list-gap);
+
+        /*
+        Taken directly from the defaults of the BlueSky embed, such that a feed mixing these items and BlueSky
+        embeds aligns neatly
+        */
+        max-width: 600px;
+        padding: 0.5rem 1.25rem 1.25rem 1.25rem;
+        border-radius: 32px;
+        border-width: 2px;
+        border-style: solid;
+    }
+
+    .bluesky-embed {
+        margin-bottom: var(--list-gap) !important;
     }
 }
