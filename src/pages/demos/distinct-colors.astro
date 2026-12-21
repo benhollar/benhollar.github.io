@@ -1,0 +1,22 @@
+---
+import Tooltip from "../../components/tooltip.astro";
+import Base from "../../layouts/base.astro"
+
+import { generateRandomColors, rgbToHex, DEFAULT_PALETTE_PLOTLY, hexToOklab, OklabColor } from "../../scripts/distinct-colors";
+const colors: string[] = generateRandomColors(50, {
+    sorted: true,
+    // discernibilityThreshold: 
+}).map(rgbToHex)
+
+import "../../styles/pages/demos/distinct-colors.css";
+---
+
+<Base pageTitle="Blog" showSidebar={false} noMaxWidth>
+    <div class="color-cards">
+        {colors.map((color: string) => (
+            <Tooltip message={color}>
+                <div class="color-card" style={`background-color: ${color}`} />
+            </Tooltip>
+        ))}
+    </div>
+</Base>

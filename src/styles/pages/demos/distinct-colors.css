@@ -1,0 +1,11 @@
+.color-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-300);
+}
+
+.color-card {
+    width: 100px;
+    aspect-ratio: 1;
+    border-radius: var(--border-radius);
+}
