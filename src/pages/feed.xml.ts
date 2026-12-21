@@ -1,5 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
-import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx";
+import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
+import { getContainerRenderer as getReactRenderer } from "@astrojs/react/container-renderer";
 import { loadRenderers } from "astro:container";
 import { getCollection, render } from "astro:content";
 import type { AstroGlobal } from "astro";
@@ -11,7 +12,7 @@ import { parse as htmlParser } from "node-html-parser";
 //  I had to shoehorn in support for Astro's dynamic image optimization, replacing the "src" attribute of all images in
 //  each post.
 export async function GET(context: AstroGlobal) {
-    const renderers = await loadRenderers([getMDXRenderer()]);
+    const renderers = await loadRenderers([getMDXRenderer(), getReactRenderer()]);
     const container = await AstroContainer.create({ renderers });
     const posts = await getCollection('blog');
 
