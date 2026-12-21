@@ -1,5 +1,6 @@
 // 1. Import utilities from `astro:content`
-import { defineCollection, reference, z } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
+import { z } from 'astro/zod'
 
 // 2. Import loader(s)
 import { glob } from 'astro/loaders';
@@ -18,7 +19,7 @@ const blog = defineCollection({
     schema: blogSchema
 });
 
-const imageSchema = ({ image }) => z.object({
+const imageSchema = ({ image }: { image: any }) => z.object({
     url: image(),
     date: z.coerce.date(),
     title: z.string().optional(),
