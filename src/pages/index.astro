@@ -4,9 +4,11 @@ import ArticleList from "../components/article-list.astro";
 import AuthorDetails from "../components/author-details.astro";
 
 import "../styles/pages/index.css"
+import { getPosts } from "../scripts/getPosts";
 
 const showSidebar = false;
 const recentPostsCount = 5;
+const recentPosts = await getPosts(recentPostsCount);
 ---
 
 <Base pageTitle="Home" showSidebar={showSidebar}>
@@ -20,7 +22,7 @@ const recentPostsCount = 5;
         <hr>
         <div class="recent-posts">
             <h2 class="recent-posts-header">Recent Posts</h2>
-            <ArticleList maxCount={recentPostsCount}/>
+            <ArticleList entries={recentPosts}/>
         </div>
     </div>
 </Base>

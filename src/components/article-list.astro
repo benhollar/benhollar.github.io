@@ -1,37 +1,20 @@
 ---
-import { getCollection } from 'astro:content';
 import PostPreview from './post-preview.astro';
 import BlueskyEmbed from './bluesky-embed.astro';
-import { getBenBlueskyPosts } from '../scripts/getBenBlueskyPosts';
+import { AppBskyFeedDefs } from '@atproto/api';
+import type { CollectionEntry } from 'astro:content';
 
 import "../styles/components/article-list.css";
 
 interface Props {
-    maxCount?: number;
-}
-const { maxCount } = Astro.props;
-
-const posts = await getCollection("blog");
-const skeets = await getBenBlueskyPosts(maxCount);
-const allEntries = [...posts, ...skeets];
-allEntries.sort((lhs, rhs) => {
-    const lhsDate = "data" in lhs ? lhs.data.date : new Date(lhs.post.record.createdAt as string);
-    const rhsDate = "data" in rhs ? rhs.data.date : new Date(rhs.post.record.createdAt as string);
-
-    if (lhsDate > rhsDate) { return -1; }
-    if (lhsDate < rhsDate) { return 1; }
-    return 0;
-});
-
-if (maxCount != null) {
-    allEntries.splice(allEntries.length - Math.floor(maxCount) + 1);
+    entries: (CollectionEntry<"blog"> | AppBskyFeedDefs.FeedViewPost)[];
 }
 
-
+const { entries } = Astro.props;
 ---
 
 <ul class="post-list">
-    {allEntries.map(entry => (
+    {entries.map(entry => (
         "data" in entry
             ? <li class="post-list-item"><PostPreview post={entry} /></li>
             : <BlueskyEmbed skeet={entry} />

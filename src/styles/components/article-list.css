@@ -1,6 +1,7 @@
 .post-list {
     --list-gap: var(--size-400);
-
+    
+    max-width: 600px;
     list-style-type: none;
 
     .post-list-item {

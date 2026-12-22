@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/base.astro"
+
+import "../../styles/pages/blog.css"
+import { getPosts } from "../../scripts/getPosts";
+import ArticleList from "../../components/article-list.astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+    const posts = await getPosts();
+    return paginate(posts, { pageSize: 10 })
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<Base pageTitle="Blog">
+    <div class="blog-list">        
+        <ArticleList entries={page.data} />
+    
+        <nav aria-label="Pagination" class="pagination-nav">
+            <a class="button" data-disabled={!page.url.prev} href={page.url.prev}>Previous</a>
+            <a class="button" data-disabled={!page.url.next} href={page.url.next}>Next</a>
+        </nav>
+    </div>
+</Base>

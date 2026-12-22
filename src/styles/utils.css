@@ -19,6 +19,12 @@
         background-color: var(--color-theme-shadow);
         transition: background-color var(--global-transition-speed);
     }
+
+    &[data-disabled="true"] { 
+        background-color: gray;
+        cursor: not-allowed;
+        text-decoration: none;
+    }
 }
 
 .card {
